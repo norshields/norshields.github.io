@@ -3,21 +3,103 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Norshields | Work</title>
+  <title>norshields | Work</title>
   <style>
-    body { margin: 0 auto; max-width: 1200px; padding: 32px; font-family: Arial, sans-serif; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
-    .project { display: block; max-width: 390px; color: #111; text-decoration: none; }
-    .project img { display: block; width: 100%; }
-    .project p { margin: 10px 0 0; }
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0 4vw 48px;
+      background: #101010;
+      color: #fff;
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 32px 0 clamp(44px, 8vw, 130px);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .work { font-size: .85rem; font-weight: 700; letter-spacing: .14em; }
+
+    .wordmark {
+      color: #df555b;
+      font-size: clamp(2rem, 4.5vw, 4.75rem);
+      font-weight: 700;
+      letter-spacing: -.065em;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px clamp(14px, 1.8vw, 32px);
+    }
+
+    .project { position: relative; display: block; }
+
+    .project img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .title {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      background: rgb(10 10 10 / 64%);
+      backdrop-filter: blur(5px);
+      opacity: 0;
+      transition: opacity .2s ease;
+      text-align: center;
+      font-size: clamp(1rem, 2.3vw, 2rem);
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+
+    .project:hover .title,
+    .project:focus-visible .title { opacity: 1; }
+
+    .project:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    @media (hover: none) {
+      .title {
+        position: static;
+        display: block;
+        padding: 12px 0 20px;
+        background: transparent;
+        backdrop-filter: none;
+        opacity: 1;
+        text-align: left;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .title { transition: none; }
+    }
   </style>
 </head>
 <body>
-  <header><h1>Norshields</h1></header>
-  <main class="grid">
+  <header>
+    <a class="work" href="./" aria-current="page">WORK</a>
+    <a class="wordmark" href="./">norshields</a>
+  </header>
+
+  <main class="grid" aria-label="Selected work">
     <a class="project" href="work/underneath-the-skin.html">
       <img src="Underneath_The_Skin_thumbnail.jpeg" alt="">
-      <p>Underneath the Skin</p>
+      <span class="title">Underneath the Skin</span>
     </a>
   </main>
 </body>
