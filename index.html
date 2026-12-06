@@ -46,6 +46,12 @@
       letter-spacing: -.065em;
     }
 
+    .wordmark img {
+  display: block;
+  width: clamp(150px, 20vw, 300px);
+  height: auto;
+}
+
     .grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -136,7 +142,9 @@
   <div class="site">
     <header>
       <a class="work" href="index.html" aria-current="page">WORK</a>
-      <a class="wordmark" href="index.html">norshields</a>
+      <a class="wordmark" href="index.html">
+  <img src="norshields-logo.png" alt="norshields">
+</a>
     </header>
 
     <main class="grid" aria-label="Selected work">
