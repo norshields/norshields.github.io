@@ -216,14 +216,21 @@
     }
 
     .instruction {
-      margin: 16px 0 0;
-      color: rgba(255, 255, 255, 0.58);
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 13px;
-      font-style: italic;
-      letter-spacing: 0.08em;
-      text-align: center;
-    }
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  z-index: 20;
+  transform: translateX(-50%);
+  width: 100%;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.65);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 13px;
+  font-style: italic;
+  letter-spacing: 0.08em;
+  text-align: center;
+  pointer-events: none;
+}
 
     @keyframes turnPage {
       from {
