@@ -189,34 +189,44 @@
       display: none;
     }
 
-    .previous-zone {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 15%;
-      height: 100%;
-      z-index: 10;
-      border: 0;
-      padding: 0;
-      background: transparent;
-      color: #fff;
-      cursor: pointer;
-    }
+.previous-zone {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 38%;
+  height: 100%;
+  z-index: 10;
+  border: 0;
+  padding: 0;
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.88) 0%,
+    rgba(0, 0, 0, 0.48) 38%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  color: #fff;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 250ms ease;
+}
 
-    .previous-zone::after {
-      content: "←";
-      position: absolute;
-      top: 50%;
-      left: 25px;
-      transform: translateY(-50%);
-      font-size: 30px;
-      opacity: 0;
-      transition: opacity 250ms ease;
-    }
+.previous-zone::after {
+  content: "←";
+  position: absolute;
+  top: 50%;
+  left: 32px;
+  transform: translateY(-50%);
+  font-size: 38px;
+  font-weight: 300;
+}
 
-    .previous-zone:hover::after {
-      opacity: 0.8;
-    }
+.previous-zone:hover {
+  opacity: 1;
+}
+
+.previous-zone:disabled {
+  display: none;
+}
 
     .previous-zone:disabled {
       display: none;
