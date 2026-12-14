@@ -47,9 +47,10 @@
     .book-section {
       min-height: calc(100vh - 110px);
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 20px 30px 50px;
+      padding: 20px 30px 45px;
       overflow: hidden;
     }
 
@@ -150,86 +151,78 @@
       backface-visibility: hidden;
     }
 
-    .next-zone {
+    .next-zone,
+    .previous-zone {
       position: absolute;
       top: 0;
-      right: 0;
       width: 38%;
       height: 100%;
       z-index: 10;
       border: 0;
       padding: 0;
-      background: linear-gradient(
-        to left,
-        rgba(0, 0, 0, 0.88) 0%,
-        rgba(0, 0, 0, 0.48) 38%,
-        rgba(0, 0, 0, 0) 100%
-      );
       color: #fff;
       cursor: pointer;
       opacity: 0;
       transition: opacity 250ms ease;
     }
 
-    .next-zone::after {
-      content: "→";
+    .next-zone {
+      right: 0;
+      background: linear-gradient(
+        to left,
+        rgba(0, 0, 0, 0.88) 0%,
+        rgba(0, 0, 0, 0.48) 38%,
+        rgba(0, 0, 0, 0) 100%
+      );
+    }
+
+    .previous-zone {
+      left: 0;
+      background: linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0.88) 0%,
+        rgba(0, 0, 0, 0.48) 38%,
+        rgba(0, 0, 0, 0) 100%
+      );
+    }
+
+    .next-zone:hover,
+    .previous-zone:hover {
+      opacity: 1;
+    }
+
+    .next-zone::after,
+    .previous-zone::after {
       position: absolute;
       top: 50%;
-      right: 32px;
       transform: translateY(-50%);
       font-size: 38px;
       font-weight: 300;
     }
 
-    .next-zone:hover {
-      opacity: 1;
+    .next-zone::after {
+      content: "→";
+      right: 32px;
     }
 
-    .next-zone:disabled {
-      display: none;
+    .previous-zone::after {
+      content: "←";
+      left: 32px;
     }
 
-.previous-zone {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 38%;
-  height: 100%;
-  z-index: 10;
-  border: 0;
-  padding: 0;
-  background: linear-gradient(
-    to right,
-    rgba(0, 0, 0, 0.88) 0%,
-    rgba(0, 0, 0, 0.48) 38%,
-    rgba(0, 0, 0, 0) 100%
-  );
-  color: #fff;
-  cursor: pointer;
-  opacity: 0;
-  transition: opacity 250ms ease;
-}
-
-.previous-zone::after {
-  content: "←";
-  position: absolute;
-  top: 50%;
-  left: 32px;
-  transform: translateY(-50%);
-  font-size: 38px;
-  font-weight: 300;
-}
-
-.previous-zone:hover {
-  opacity: 1;
-}
-
-.previous-zone:disabled {
-  display: none;
-}
-
+    .next-zone:disabled,
     .previous-zone:disabled {
       display: none;
+    }
+
+    .instruction {
+      margin: 16px 0 0;
+      color: rgba(255, 255, 255, 0.58);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 13px;
+      font-style: italic;
+      letter-spacing: 0.08em;
+      text-align: center;
     }
 
     @keyframes turnPage {
@@ -273,7 +266,7 @@
       }
 
       .book-section {
-        padding: 15px 12px 40px;
+        padding: 15px 12px 35px;
       }
 
       .book {
@@ -283,6 +276,17 @@
       .next-zone::after {
         right: 16px;
         font-size: 30px;
+      }
+
+      .previous-zone::after {
+        left: 16px;
+        font-size: 30px;
+      }
+
+      .instruction {
+        margin-top: 10px;
+        padding: 0 20px;
+        font-size: 11px;
       }
     }
   </style>
@@ -333,6 +337,10 @@
         ></button>
 
       </div>
+
+      <p class="instruction">
+        hover the edges to reveal the unseen
+      </p>
 
     </main>
   </div>
