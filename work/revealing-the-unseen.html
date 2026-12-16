@@ -1,10 +1,8 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <title>Revealing the Unseen</title>
 
   <style>
@@ -17,25 +15,25 @@
       margin: 0;
       width: 100%;
       height: 100%;
+      overflow: hidden;
       background: #000;
       color: #fff;
       font-family: Arial, sans-serif;
-      overflow: hidden;
     }
 
     .site {
-      height: 100vh;
-      height: 100dvh;
       display: flex;
       flex-direction: column;
+      height: 100vh;
+      height: 100dvh;
     }
 
     header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 28px 38px;
       flex-shrink: 0;
+      padding: 28px 38px;
     }
 
     .work {
@@ -52,20 +50,18 @@
     }
 
     .book-section {
-      flex: 1;
-      min-height: 0;
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
+      flex: 1;
+      min-height: 0;
       padding: 0 20px 35px;
       overflow: hidden;
     }
 
     .book {
       position: relative;
-      width: 1100px;
-      height: 727px;
       flex-shrink: 0;
       perspective: 2200px;
     }
@@ -73,20 +69,16 @@
     .spread {
       position: absolute;
       inset: 0;
-      width: 100%;
-      height: 100%;
     }
 
     .spread img {
+      display: block;
       width: 100%;
       height: 100%;
       object-fit: fill;
-      display: block;
       border: 0;
       outline: 0;
-      filter: drop-shadow(
-        0 18px 24px rgba(0, 0, 0, 0.5)
-      );
+      filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.5));
     }
 
     .spread.current {
@@ -117,16 +109,15 @@
       width: 50%;
       height: 100%;
       z-index: 5;
+      opacity: 0;
+      pointer-events: none;
       transform-origin: left center;
       transform-style: preserve-3d;
-      pointer-events: none;
-      opacity: 0;
     }
 
     .turning-page.active {
       opacity: 1;
-      animation: turnPage 850ms
-        cubic-bezier(.65, .05, .36, 1) forwards;
+      animation: turnPage 850ms cubic-bezier(.65, .05, .36, 1) forwards;
     }
 
     .turning-page.previous {
@@ -136,8 +127,7 @@
     }
 
     .turning-page.previous.active {
-      animation: turnPageBack 850ms
-        cubic-bezier(.65, .05, .36, 1) forwards;
+      animation-name: turnPageBack;
     }
 
     .page-face {
@@ -170,14 +160,10 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(
-        to left,
-        rgba(0, 0, 0, 0.05),
-        rgba(0, 0, 0, 0.35)
-      );
+      background: linear-gradient(to left, rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.35));
       opacity: 0;
-      animation: pageShadow 850ms ease forwards;
       backface-visibility: hidden;
+      animation: pageShadow 850ms ease forwards;
     }
 
     .next-zone,
@@ -187,8 +173,8 @@
       width: 38%;
       height: 100%;
       z-index: 10;
-      border: 0;
       padding: 0;
+      border: 0;
       color: #fff;
       cursor: pointer;
       opacity: 0;
@@ -197,26 +183,18 @@
 
     .next-zone {
       right: 0;
-      background: linear-gradient(
-        to left,
-        rgba(0, 0, 0, 0.88) 0%,
-        rgba(0, 0, 0, 0.48) 38%,
-        rgba(0, 0, 0, 0) 100%
-      );
+      background: linear-gradient(to left, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0.48) 38%, transparent);
     }
 
     .previous-zone {
       left: 0;
-      background: linear-gradient(
-        to right,
-        rgba(0, 0, 0, 0.88) 0%,
-        rgba(0, 0, 0, 0.48) 38%,
-        rgba(0, 0, 0, 0) 100%
-      );
+      background: linear-gradient(to right, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0.48) 38%, transparent);
     }
 
     .next-zone:hover,
-    .previous-zone:hover {
+    .previous-zone:hover,
+    .next-zone:focus-visible,
+    .previous-zone:focus-visible {
       opacity: 1;
     }
 
@@ -252,10 +230,9 @@
 
     .instruction {
       position: fixed;
-      left: 50%;
+      left: 0;
       bottom: 18px;
       z-index: 20;
-      transform: translateX(-50%);
       width: 100%;
       margin: 0;
       color: rgba(255, 255, 255, 0.65);
@@ -268,31 +245,18 @@
     }
 
     @keyframes turnPage {
-      from {
-        transform: rotateY(0deg);
-      }
-      to {
-        transform: rotateY(-180deg);
-      }
+      from { transform: rotateY(0deg); }
+      to { transform: rotateY(-180deg); }
     }
 
     @keyframes turnPageBack {
-      from {
-        transform: rotateY(0deg);
-      }
-      to {
-        transform: rotateY(180deg);
-      }
+      from { transform: rotateY(0deg); }
+      to { transform: rotateY(180deg); }
     }
 
     @keyframes pageShadow {
-      0%,
-      100% {
-        opacity: 0;
-      }
-      45% {
-        opacity: 1;
-      }
+      0%, 100% { opacity: 0; }
+      45% { opacity: 1; }
     }
 
     @media (max-width: 700px) {
@@ -328,151 +292,70 @@
 
 <body>
   <div class="site">
-
     <header>
       <a class="work" href="../index.html">WORK</a>
-
       <a class="wordmark" href="../index.html">
-        <img
-          src="../norshields-logo.png"
-          alt="norshields"
-        >
+        <img src="../norshields-logo.png" alt="norshields">
       </a>
     </header>
 
     <main class="book-section" id="bookSection">
-
       <div class="book" id="book">
-
-        <div class="spread next-spread" id="nextSpread">
+        <div class="spread next-spread" id="nextSpread" aria-hidden="true">
           <img id="nextImage" alt="">
         </div>
 
         <div class="spread current" id="currentSpread">
           <img
             id="currentImage"
-            src="../Revealing_the_unseen-1.png"
-            alt="Revealing the Unseen"
+            src="../revealing-the-unseen-v1-1.png"
+            alt="Revealing the Unseen, spread 1 of 10"
           >
         </div>
 
-        <div class="turning-page" id="turningPage">
-          <div
-            class="page-face page-front"
-            id="pageFront"
-          ></div>
-
-          <div
-            class="page-face page-back"
-            id="pageBack"
-          ></div>
+        <div class="turning-page" id="turningPage" aria-hidden="true">
+          <div class="page-face page-front" id="pageFront"></div>
+          <div class="page-face page-back" id="pageBack"></div>
         </div>
 
-        <button
-          class="previous-zone"
-          id="previousButton"
-          aria-label="Previous page"
-        ></button>
-
-        <button
-          class="next-zone"
-          id="nextButton"
-          aria-label="Next page"
-        ></button>
-
+        <button type="button" class="previous-zone" id="previousButton" aria-label="Previous page" disabled></button>
+        <button type="button" class="next-zone" id="nextButton" aria-label="Next page"></button>
       </div>
 
-      <p class="instruction">
-        hover over and click the edges to reveal the unseen
-      </p>
-
+      <p class="instruction">hover over and click the edges to reveal the unseen</p>
     </main>
   </div>
 
   <script>
     const pages = [
-      "../Revealing_the_unseen-1.png",
-      "../Revealing_the_unseen-2.png",
-      "../Revealing_the_unseen-3.png",
-      "../Revealing_the_unseen-4.png",
-      "../Revealing_the_unseen-5.png",
-      "../Revealing_the_unseen-6.png",
-      "../Revealing_the_unseen-7.png",
-      "../Revealing_the_unseen-8.png",
-      "../Revealing_the_unseen-9.jpg",
-      "../Revealing_the_unseen-10.jpg"
+      "../revealing-the-unseen-v1-1.png",
+      "../revealing-the-unseen-v1-2.png",
+      "../revealing-the-unseen-v1-3.png",
+      "../revealing-the-unseen-v1-4.png",
+      "../revealing-the-unseen-v1-5.png",
+      "../revealing-the-unseen-v1-6.png",
+      "../revealing-the-unseen-v1-7.png",
+      "../revealing-the-unseen-v1-8.png",
+      "../revealing-the-unseen-v1-9.jpg",
+      "../revealing-the-unseen-v1-10.jpg"
     ];
 
+    const book = document.getElementById("book");
+    const bookSection = document.getElementById("bookSection");
+    const currentSpread = document.getElementById("currentSpread");
+    const currentImage = document.getElementById("currentImage");
+    const nextSpread = document.getElementById("nextSpread");
+    const nextImage = document.getElementById("nextImage");
+    const turningPage = document.getElementById("turningPage");
+    const pageFront = document.getElementById("pageFront");
+    const pageBack = document.getElementById("pageBack");
+    const previousButton = document.getElementById("previousButton");
+    const nextButton = document.getElementById("nextButton");
+
+    const aspectRatio = 1929 / 1275;
+    const turnDuration = 850;
     let currentPage = 0;
     let turning = false;
-
-    const book =
-      document.getElementById("book");
-
-    const bookSection =
-      document.getElementById("bookSection");
-
-    const currentSpread =
-      document.getElementById("currentSpread");
-
-    const currentImage =
-      document.getElementById("currentImage");
-
-    const nextImage =
-      document.getElementById("nextImage");
-
-    const nextSpread =
-      document.getElementById("nextSpread");
-
-    const turningPage =
-      document.getElementById("turningPage");
-
-    const pageFront =
-      document.getElementById("pageFront");
-
-    const pageBack =
-      document.getElementById("pageBack");
-
-    const previousButton =
-      document.getElementById("previousButton");
-
-    const nextButton =
-      document.getElementById("nextButton");
-
-    const aspectRatio = 1286 / 850;
-
-    function resizeBook() {
-      const styles = getComputedStyle(bookSection);
-
-      const availableWidth =
-        bookSection.clientWidth -
-        parseFloat(styles.paddingLeft) -
-        parseFloat(styles.paddingRight);
-
-      const availableHeight =
-        bookSection.clientHeight -
-        parseFloat(styles.paddingTop) -
-        parseFloat(styles.paddingBottom);
-
-      const width = Math.max(
-        0,
-        Math.min(
-          availableWidth,
-          availableHeight * aspectRatio
-        )
-      );
-
-      book.style.width = width + "px";
-      book.style.height = width / aspectRatio + "px";
-    }
-
-    window.addEventListener("resize", resizeBook);
-    window.addEventListener("load", resizeBook);
-
-    if ("ResizeObserver" in window) {
-      const observer = new ResizeObserver(resizeBook);
-      observer.observe(bookSection);
-    }
 
     const preloadedImages = pages.map(src => {
       const image = new Image();
@@ -480,79 +363,66 @@
       return image;
     });
 
+    function resizeBook() {
+      const styles = getComputedStyle(bookSection);
+      const availableWidth = bookSection.clientWidth
+        - parseFloat(styles.paddingLeft) - parseFloat(styles.paddingRight);
+      const availableHeight = bookSection.clientHeight
+        - parseFloat(styles.paddingTop) - parseFloat(styles.paddingBottom);
+      const width = Math.max(0, Math.min(availableWidth, availableHeight * aspectRatio));
+
+      book.style.width = `${width}px`;
+      book.style.height = `${width / aspectRatio}px`;
+    }
+
     function updateControls() {
       previousButton.disabled = currentPage === 0;
-      nextButton.disabled =
-        currentPage === pages.length - 1;
+      nextButton.disabled = currentPage === pages.length - 1;
     }
 
     async function turnToPage(newPage, direction) {
-      if (
-        turning ||
-        newPage < 0 ||
-        newPage >= pages.length
-      ) {
-        return;
-      }
+      if (turning || newPage < 0 || newPage >= pages.length) return;
 
       turning = true;
-
-      const oldImage = pages[currentPage];
-      const newImage = pages[newPage];
 
       try {
         await preloadedImages[newPage].decode();
       } catch (error) {
         turning = false;
-        console.error("Unable to load spread:", newImage);
+        console.error("Unable to load spread:", pages[newPage], error);
         return;
       }
 
       book.classList.add("is-turning");
-
-      nextImage.src = newImage;
-
+      nextImage.src = pages[newPage];
       nextSpread.classList.add("ready");
 
-      pageFront.style.backgroundImage =
-        `url("${oldImage}")`;
-
-      pageBack.style.backgroundImage =
-        `url("${newImage}")`;
+      pageFront.style.backgroundImage = `url("${pages[currentPage]}")`;
+      pageBack.style.backgroundImage = `url("${pages[newPage]}")`;
 
       turningPage.className = "turning-page";
-
       if (direction === "previous") {
         turningPage.classList.add("previous");
-        currentSpread.classList.add("turn-previous");
-      } else {
-        currentSpread.classList.add("turn-next");
       }
+      currentSpread.classList.add(`turn-${direction}`);
 
       void turningPage.offsetWidth;
-
       turningPage.classList.add("active");
 
       window.setTimeout(() => {
         currentPage = newPage;
-        currentImage.src = newImage;
+        currentImage.src = pages[currentPage];
+        currentImage.alt = `Revealing the Unseen, spread ${currentPage + 1} of ${pages.length}`;
 
-        currentSpread.classList.remove(
-          "turn-next",
-          "turn-previous"
-        );
-
+        currentSpread.classList.remove("turn-next", "turn-previous");
         nextSpread.classList.remove("ready");
         nextImage.removeAttribute("src");
-
         turningPage.className = "turning-page";
-
         book.classList.remove("is-turning");
 
         turning = false;
-
         updateControls();
-      }, 850);
+      }, turnDuration);
     }
 
     nextButton.addEventListener("click", () => {
@@ -567,13 +437,19 @@
       if (event.key === "ArrowRight") {
         event.preventDefault();
         nextButton.click();
-      }
-
-      if (event.key === "ArrowLeft") {
+      } else if (event.key === "ArrowLeft") {
         event.preventDefault();
         previousButton.click();
       }
     });
+
+    window.addEventListener("resize", resizeBook);
+    window.addEventListener("load", resizeBook);
+
+    if ("ResizeObserver" in window) {
+      const observer = new ResizeObserver(resizeBook);
+      observer.observe(bookSection);
+    }
 
     resizeBook();
     updateControls();
