@@ -56,11 +56,11 @@
     }
 
     .book {
-      position: relative;
-      width: min(1100px, 92vw);
-      aspect-ratio: 1286 / 850;
-      perspective: 2200px;
-    }
+  position: relative;
+  width: min(1100px, 92vw, calc((100dvh - 190px) * 1286 / 850));
+  aspect-ratio: 1286 / 850;
+  perspective: 2200px;
+}
 
     .spread {
       position: absolute;
